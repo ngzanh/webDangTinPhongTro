@@ -140,7 +140,7 @@ def chinh_sua_tin(request, id):
             # Xử lý xóa các ảnh phụ được chọn theo ID
             ids_can_xoa = request.POST.getlist('xoa_anh_id')
             if ids_can_xoa:
-                HinhAnhPhong.objects.filter(id__in=ids_can_xoa).delete()
+                HinhAnhPhong.objects.filter(id__in=ids_can_xoa, phong=phong_tro).delete()
             
             # Xử lý thêm ảnh phụ mới nếu có upload
             danh_sach_anh_moi = request.FILES.getlist('hinh_anh_phu')
